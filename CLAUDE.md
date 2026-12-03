@@ -1,5 +1,17 @@
 # CLAUDE.md — kiro-dusk
 
+**This is kiro-dusk-nemesis, the testing twin of `~/KIRO/kiro-dusk`** (cloned with full history from production `094498c`,
+2026-12-03). Package `kiro-dusk-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-dusk-nemesis`, flow `flow-kiro-dusk-nemesis`,
+nemesis_repo) provides/conflicts `kiro-dusk`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-dusk`). **Differs from production:** `usr/bin/exec-dusk`: the inline "no folder → copy from skel" block is replaced by `kiro-seed-config .config/dusk`
+  (kiro-system-files), with the old copy kept as the fallback when the helper is missing (plain Arch through ATT). Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-dusk-nemesis`.
+
 Guidance for Claude Code when working in this repo. User-facing description is in [README.md](./README.md). Full research/rationale: `Kiro-HQ/Docs/study-of-dusk.md`.
 
 ## What this is

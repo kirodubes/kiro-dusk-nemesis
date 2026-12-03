@@ -6,12 +6,13 @@
 cd ~
 
 # First-login seed: copy the shipped config into the user's home once.
-if [ ! -d "$HOME/.config/dusk" ]; then
-    echo "Directory ~/.config/dusk does not exist. Copying from /etc/skel/.config/dusk..."
+# kiro-seed-config (kiro-system-files) copies the config from /etc/skel when it is missing; the shared helper of
+# every Kiro tiling WM. Without kiro-system-files (plain Arch through ATT) the old inline copy still runs.
+if [ -x /usr/local/bin/kiro-seed-config ]; then
+    /usr/local/bin/kiro-seed-config .config/dusk
+elif [ ! -d "$HOME/.config/dusk" ]; then
     mkdir -p "$HOME/.config"
     cp -r /etc/skel/.config/dusk "$HOME/.config/dusk"
-else
-    echo "Directory ~/.config/dusk already exists. Skipping copy."
 fi
 
 # Launch the session.

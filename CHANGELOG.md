@@ -2,6 +2,21 @@
 
 All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`, newest first.
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-dusk-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `094498c`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login (the launcher already did this inline; it now uses the shared helper).
+
+### Technical Details
+- `usr/bin/exec-dusk`: the inline "no folder → copy from skel" block is replaced by `kiro-seed-config .config/dusk`
+  (kiro-system-files), with the old copy kept as the fallback when the helper is missing (plain Arch through ATT).
+
+### Files Modified
+- `usr/bin/exec-dusk`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.11.20
 
 ### What Changed

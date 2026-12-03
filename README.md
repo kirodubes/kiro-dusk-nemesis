@@ -1,5 +1,7 @@
 # kiro-dusk
 
+> **Testing twin** of [kiro-dusk](https://github.com/kirodubes/kiro-dusk): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released edition. Not for daily use.
+
 The **dusk** edition of Kiro — a ready-to-run desktop built on [dusk](https://github.com/bakkeby/dusk), bakkeby's feature-complete fork of dwm.
 
 Where dwm/chadwm are configured by editing C and recompiling, **dusk is configured at runtime** from a single [libconfig](https://hyperrealm.github.io/libconfig/) file, `~/.config/dusk/dusk.cfg` — change a keybinding, colour or window rule and restart dusk (`Super+Shift+R`), no rebuild needed.
