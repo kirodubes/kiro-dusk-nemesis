@@ -2,6 +2,19 @@
 
 All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`, newest first.
 
+## 2026.12.04
+
+### What Changed
+- Login screen: the session is now called "Kiro Dusk" (was "dusk"), so every Kiro tiling WM reads "Kiro <Name>"
+  with one capitalisation rule in the SDDM list.
+
+### Technical Details
+- `usr/share/xsessions/dusk.desktop`: only the `Name=` line changed; the file name stays,
+  so SDDM's remembered last session still matches.
+
+### Files Modified
+- `usr/share/xsessions/dusk.desktop`
+
 ## 2026.12.03
 
 ### What Changed
