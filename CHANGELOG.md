@@ -5,6 +5,7 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
 ## 2026.12.06
 
 ### What Changed
+- **Variety keys** (Erik: Variety has to work on every desktop). dusk bound no Variety key at all: Alt+N/Right next, Alt+P/Left previous, Alt+F favorite, Alt+T trash, Alt+Up toggle pause, Alt+Down resume, the ohmychadwm set. keybindings.txt gets §6b. Found by the desktop test (its wallpaper check skipped dusk).
 - **super+1..9 work on AZERTY.** On a Belgian or French layout the number row gives `&é"'(-è_çà` without shift, so
   dusk never saw "1".."9" and super+1..9 did nothing (riker and picard desktop tests, be layout; us worked).
   dusk now binds keys by key position, which works on every layout.
@@ -13,6 +14,7 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   capped at 100%. keybindings.txt §6 lists them.
 
 ### Technical Details
+- dusk.cfg: six `variety*` commands next to `logoutsettings` and eight plain-`Alt` spawn keys after the Ctrl+Alt block (plain Alt was unused). One key per line: dusk's array form is only proven for int arguments. A cold `variety -n` starts Variety itself; `set_wallpaper_kiro` sets the picture with feh.
 - `dusk-src/config.mk`: `USE_KEYCODES = 1`. dusk looks up each configured keysym once (`XKeysymToKeycode`) and
   matches the keycode; "2" is on the shifted level of the AZERTY key, so the lookup finds the number-row key.
 - Two upstream bugs in that never-built keycode path, fixed:
@@ -22,6 +24,7 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
 - All 66 keys in dusk.cfg exist on both be and us (checked with `xkbcli compile-keymap`).
 
 ### Files Modified
+- `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`
 - `dusk-src/config.mk`, `dusk-src/dusk.c`, `dusk-src/lib/conf.c`
 - `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`
 
