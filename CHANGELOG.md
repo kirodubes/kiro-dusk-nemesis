@@ -2,6 +2,29 @@
 
 All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`, newest first.
 
+## 2026.12.06
+
+### What Changed
+- **super+1..9 work on AZERTY.** On a Belgian or French layout the number row gives `&é"'(-è_çà` without shift, so
+  dusk never saw "1".."9" and super+1..9 did nothing (riker and picard desktop tests, be layout; us worked).
+  dusk now binds keys by key position, which works on every layout.
+- **Volume and mic keys work.** dusk.cfg bound no media keys and dusk starts no sxhkd, so the volume, mute and mic
+  keys did nothing. They now run `wpctl` (PipeWire's own tool, part of wireplumber: no extra package), 5% steps,
+  capped at 100%. keybindings.txt §6 lists them.
+
+### Technical Details
+- `dusk-src/config.mk`: `USE_KEYCODES = 1`. dusk looks up each configured keysym once (`XKeysymToKeycode`) and
+  matches the keycode; "2" is on the shifted level of the AZERTY key, so the lookup finds the number-row key.
+- Two upstream bugs in that never-built keycode path, fixed:
+  - `grabkeys()` had no braces around the `for` body, so only the last binding was grabbed;
+  - `lib/conf.c` warned before the lookup (never fired), and a key the layout lacks got keycode 0, which
+    `XGrabKey` reads as AnyKey. Now: lookup, then warn; `grabkeys()` skips keycode 0.
+- All 66 keys in dusk.cfg exist on both be and us (checked with `xkbcli compile-keymap`).
+
+### Files Modified
+- `dusk-src/config.mk`, `dusk-src/dusk.c`, `dusk-src/lib/conf.c`
+- `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`
+
 ## 2026.12.04
 
 ### What Changed

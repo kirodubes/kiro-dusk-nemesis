@@ -1221,9 +1221,9 @@ load_keybindings(config_t *cfg)
 
 			#if USE_KEYCODES
 			KeySym ks = XStringToKeysym(string);
-			if (key_arr[j] == NoSymbol)
-				fprintf(stderr, "Warning: config could not look up keycode for key %s\n", string);
 			key_arr[j] = XKeysymToKeycode(dpy, ks);
+			if (!key_arr[j])
+				fprintf(stderr, "Warning: config could not look up keycode for key %s\n", string);
 			#else
 			key_arr[j] = XStringToKeysym(string);
 			if (key_arr[j] == NoSymbol)

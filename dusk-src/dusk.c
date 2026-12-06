@@ -2212,11 +2212,15 @@ grabkeys(void)
 	XUngrabKey(dpy, AnyKey, AnyModifier, root);
 	Key *key;
 
-	for (i = 0; i < num_key_bindings; i++)
+	for (i = 0; i < num_key_bindings; i++) {
 		key = &_cfg_keys[i];
+		/* keycode 0 = a key this layout lacks; XGrabKey would read it as AnyKey */
+		if (!key->keycode)
+			continue;
 		for (j = 0; j < LENGTH(modifiers); j++)
 			XGrabKey(dpy, key->keycode, key->mod | modifiers[j], root,
 					True, GrabModeAsync, GrabModeAsync);
+	}
 }
 #else // keysyms
 void

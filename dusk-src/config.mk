@@ -19,7 +19,8 @@ PKG_CONFIG = pkg-config
 #FRIBIDIINC = `$(PKG_CONFIG) --cflags fribidi`
 
 # Optionally set to 1 to use key codes rather than keysyms for keybindings
-USE_KEYCODES = 0
+# Kiro: 1, so super+1..9 also work on AZERTY, where the digits sit on the shifted level
+USE_KEYCODES = 1
 
 # Optional dependency on Xinerama for multi-monitor support
 XINERAMALIBS  = `$(PKG_CONFIG) --libs xinerama`

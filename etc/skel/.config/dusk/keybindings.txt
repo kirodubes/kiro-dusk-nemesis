@@ -89,8 +89,11 @@
   super + alt + shift + comma / period   send all windows to adjacent monitor
 
 ── 6. Multimedia & Hardware ───────────────────────────────────────────────────
-  (audio via the volctl tray applet; brightness via brightnessctl —
-   hardware keys are handled by the desktop, not bound in dusk.cfg)
+  XF86AudioRaiseVolume    volume up 5% (up to 100%)
+  XF86AudioLowerVolume    volume down 5%
+  XF86AudioMute           mute / unmute speakers
+  XF86AudioMicMute        mute / unmute microphone
+  (wpctl, PipeWire; also the volctl tray applet. Brightness keys are not bound)
 
 ── 7. Screenshots ─────────────────────────────────────────────────────────────
   super + shift + s       flameshot (region screenshot GUI)
