@@ -5,12 +5,17 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
 ## 2026.12.10
 
 ### What Changed
+- **Ctrl+Alt+H opens the Kiro TWM Tweak Tool** (resolution, wallpaper, and dusk's colour theme, gaps and
+  border). New `twmtweak` command in `dusk.cfg`, bind next to the other tweak tools; `keybindings.txt` lists it.
+  The same change is in the production package kiro-dusk.
 - **The installer starts by itself on the live ISO.** A dusk-only ISO built with KIB has no XFCE to launch
   Calamares, so the live session had nothing to install with. The session now starts it, the same way ohmychadwm
   and kiro-chadwm do.
   Kept in step with production kiro-dusk (same change, same day).
 
 ### Technical Details
+- Ctrl+Alt+H was free in `dusk.cfg`. Users who already have `~/.config/dusk` keep their own file (skel is copied
+  once), so they add the two lines themselves or start the tool from the menu.
 - Right after the polkit agent: `[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum`.
   The bootmnt folder exists only in the live session, so on an installed system the line does nothing; nothing has
   to remove it after the install. After the polkit agent, because `calamares_polkit` asks for the password through
@@ -19,6 +24,8 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
 
 ### Files Modified
 - `etc/skel/.config/dusk/scripts/run.sh`
+- `etc/skel/.config/dusk/dusk.cfg`
+- `etc/skel/.config/dusk/keybindings.txt`
 
 ## 2026.12.06
 

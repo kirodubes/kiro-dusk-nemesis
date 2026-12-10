@@ -34,6 +34,7 @@
   ctrl + alt + a / q      alacritty-tweak-tool
   ctrl + alt + s          fish-tweak-tool
   ctrl + alt + z / w      fastfetch-tweak-tool
+  ctrl + alt + h          kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
   ctrl + alt + i          kiro-iso-builder
   ctrl + alt + p          pamac-manager
   ctrl + alt + m          mintstick (iso writer)
