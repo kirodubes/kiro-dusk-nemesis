@@ -1326,8 +1326,12 @@ clientmessage(XEvent *e)
 				unswallow(&((Arg) { .v = s }));
 				setclientnetstate(s, 0);
 			}
-			if (ISINVISIBLE(c) && c->scratchkey) {
-				togglescratch(&((Arg) {.v = (const char*[]){ &c->scratchkey, NULL } }));
+			if (c->scratchkey) {
+				if (ISINVISIBLE(c)) {
+					togglescratch(&((Arg) {.v = (const char*[]){ &c->scratchkey, NULL } }));
+				} else if (!ISVISIBLE(c)) {
+					movetows(c, selws, 0);
+				}
 			}
 			if (HIDDEN(c)) {
 				reveal(c);
@@ -1366,7 +1370,11 @@ clientmessage(XEvent *e)
 		arrange(c->ws);
 		drawbar(c->ws->mon);
 	} else if (cme->message_type == netatom[NetWMMoveResize]) {
-		resizemouse(&((Arg) { .v = c }));
+		if (cme->data.l[2] == 8) {
+			movemouse(&((Arg) { .v = c }));
+		} else {
+			resizemouse(&((Arg) { .v = c }));
+		}
 	}
 }
 
@@ -1548,6 +1556,9 @@ configurenotify(XConfigureEvent *ev)
 	if (ev->window != root)
 		return NULL;
 
+	if (ev->width <= 0 || ev->height <= 0)
+		return NULL;
+
 	if (enabled(Debug)) {
 		fprintf(stderr, "configurenotify: received event for root window\n");
 		fprintf(stderr, "    - x = %d, y = %d, w = %d, h = %d\n", ev->x, ev->y, ev->width, ev->height);
@@ -1586,12 +1597,14 @@ configurenotify(XConfigureEvent *ev)
 		for (c = ws->clients; c; c = c->next) {
 			c->sfx += c->ws->wx;
 			c->sfy += c->ws->wy;
-			if (ISTRUEFULLSCREEN(c))
-				resizeclient(c, ws->mon->mx, ws->mon->my, ws->mon->mw, ws->mon->mh);
-			else if (ISFLOATING(c)) {
-				c->x = c->sfx;
-				c->y = c->sfy;
-				XMoveWindow(dpy, c->win, c->x, c->y);
+			if (ISVISIBLE(c)) {
+				if (ISTRUEFULLSCREEN(c))
+					resizeclient(c, ws->mon->mx, ws->mon->my, ws->mon->mw, ws->mon->mh);
+				else if (ISFLOATING(c)) {
+					c->x = c->sfx;
+					c->y = c->sfy;
+					XMoveWindow(dpy, c->win, c->x, c->y);
+				}
 			}
 		}
 		removepreview(ws);
@@ -2161,8 +2174,8 @@ gettextprop(Window w, Atom atom, char **text)
 		if (text != NULL) {
 			*text = strdup((char *)name.value);
 		}
-	} else if (XmbTextPropertyToTextList(dpy, &name, &list, &n) >= Success && n > 0 && *list) {
-		if (text != NULL) {
+	} else if (XmbTextPropertyToTextList(dpy, &name, &list, &n) >= Success) {
+		if (text != NULL && n > 0 && *list) {
 			*text = strdup(*list);
 		}
 		XFreeStringList(list);
@@ -2879,6 +2892,7 @@ propertynotify(XEvent *e)
 		}
 		if (ev->atom == XA_WM_NAME || ev->atom == netatom[NetWMName]) {
 			updatetitle(c);
+			drawbar(c->ws->mon);
 			if (!reapplyrules(c) && c == c->ws->sel)
 				drawbar(c->ws->mon);
 		}
@@ -3090,7 +3104,7 @@ resizeclientpad(Client *c, int x, int y, int w, int h, int tw, int th)
 			c->y = wc.y += (th - h) / 2;
 	}
 
-	if (MOVEPLACE(c)) {
+	if (MOVEPLACE(c) || !ISVISIBLE(c)) {
 		addflag(c, NeedResize);
 		return;
 	}
@@ -4130,7 +4144,8 @@ updatenumlockmask(void)
 	XModifierKeymap *modmap;
 
 	numlockmask = 0;
-	modmap = XGetModifierMapping(dpy);
+	if (!(modmap = XGetModifierMapping(dpy)))
+		return;
 	for (i = 0; i < 8; i++)
 		for (j = 0; j < modmap->max_keypermod; j++)
 			if (modmap->modifiermap[i * modmap->max_keypermod + j]

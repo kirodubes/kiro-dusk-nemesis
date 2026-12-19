@@ -10,8 +10,17 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   (flameshot), Alt+F2 (xfce4-appfinder) and Ctrl+Shift+Escape (xfce4-taskmanager). dusk had only Super+Shift+S,
   so these keys did nothing; found before the KiroTux dusk test round. `keybindings.txt` lists them.
   The same change is in the twin kiro-dusk-nemesis.
+- **dusk itself updated to upstream bakkeby/dusk 904830f (2026-12-04)**, from 4775b91 (2026-04-29): nine upstream
+  bug fixes, among them a memory leak, a guard against malformed window-resize events, the title redrawn on the right
+  monitor, and a scratchpad brought to the current workspace instead of switching view on focus.
+  The same change is in the twin kiro-dusk-nemesis.
 
 ### Technical Details
+- dusk-src update: a three-way `git merge-file` of our copy onto upstream HEAD (base 4775b91), no conflicts. Kiro's
+  three patches stay: `USE_KEYCODES = 1` (AZERTY digits), skip keycode-0 keys in `grabkeys` (XGrabKey would read 0 as
+  AnyKey) and the "could not look up keycode" warning test. Compiled in a scratch copy: same 13 `-Woverflow` warnings
+  from `config.def.h` as before the update; the Xvfb key test passes with the new binary. Upstream clone:
+  `~/Projects/dusk`.
 - Same commands as chadwm's sxhkdrc, as named `commands` entries in `dusk.cfg` plus six `keybindings` lines.
   scrot's `-e` treats `$` as its own escape, so the shell substitution is written `$$(xdg-user-dir PICTURES)`;
   a single `$` gave "syntax error near unexpected token `('".
@@ -20,7 +29,7 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   the old keys.
 
 ### Files Modified
-- `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`, `CHANGELOG.md`
+- `dusk-src/dusk.c`, `dusk-src/lib/yajl_dumps.c`, `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`, `CHANGELOG.md`
 
 ## 2026.12.13
 
