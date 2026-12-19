@@ -2,6 +2,26 @@
 
 All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`, newest first.
 
+## 2026.12.19
+
+### What Changed
+- **The screenshot, app-finder and task-manager keys every Kiro TWM has now work on dusk too:** Print (full
+  screenshot to Pictures), Ctrl+Print (xfce4-screenshooter), Ctrl+Shift+Print (gnome-screenshot), Ctrl+Super+Print
+  (flameshot), Alt+F2 (xfce4-appfinder) and Ctrl+Shift+Escape (xfce4-taskmanager). dusk had only Super+Shift+S,
+  so these keys did nothing; found before the KiroTux dusk test round. `keybindings.txt` lists them.
+  The same change is in the twin kiro-dusk-nemesis.
+
+### Technical Details
+- Same commands as chadwm's sxhkdrc, as named `commands` entries in `dusk.cfg` plus six `keybindings` lines.
+  scrot's `-e` treats `$` as its own escape, so the shell substitution is written `$$(xdg-user-dir PICTURES)`;
+  a single `$` gave "syntax error near unexpected token `('".
+- Tested in a throwaway Xvfb session with this `dusk.cfg` and xdotool: each key started its command and Print
+  left the shot in Pictures. Reaches new users and `skell` runs; an existing user's `~/.config/dusk/dusk.cfg` keeps
+  the old keys.
+
+### Files Modified
+- `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`, `CHANGELOG.md`
+
 ## 2026.12.13
 
 ### What Changed

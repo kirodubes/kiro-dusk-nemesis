@@ -40,6 +40,8 @@
   ctrl + alt + m          mintstick (iso writer)
   ctrl + alt + u          pavucontrol
   super + shift + Escape  xkill
+  alt + F2                xfce4-appfinder (collapsed)
+  ctrl + shift + Escape   xfce4-taskmanager
 
 ── 2. Window Management ───────────────────────────────────────────────────────
   super + q               close focused window
@@ -108,6 +110,10 @@
 
 ── 7. Screenshots ─────────────────────────────────────────────────────────────
   super + shift + s       flameshot (region screenshot GUI)
+  Print                   full screenshot to Pictures (scrot)
+  ctrl + Print            xfce4-screenshooter
+  ctrl + shift + Print    gnome-screenshot (interactive)
+  ctrl + super + Print    flameshot gui
 
 ── 8. System & Session ────────────────────────────────────────────────────────
   super + ctrl + s        show this keybindings cheatsheet (kiro-keybindings)
