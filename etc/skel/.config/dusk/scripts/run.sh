@@ -46,8 +46,9 @@ run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1  # Polkit auth pop
 sh -c '[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum' &
 
 # ── Compositor ────────────────────────────────────────────────────────────────
-# Provides transparency, shadows and smooth window rendering.
-run fastcompmgr -c
+# Provides transparency, shadows and smooth window rendering. -C: no shadow on docks, or Plank's tall window
+# draws a dark line across the screen (same fix as bspwm and qtile).
+run fastcompmgr -c -C
 
 # ── Keyboard ──────────────────────────────────────────────────────────────────
 # dusk reads all its keybindings at runtime from ~/.config/dusk/dusk.cfg, so no

@@ -14,6 +14,14 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   bug fixes, among them a memory leak, a guard against malformed window-resize events, the title redrawn on the right
   monitor, and a scratchpad brought to the current workspace instead of switching view on focus.
   The same change is in the twin kiro-dusk-nemesis.
+- **Esc closes flameshot again.** dusk never gave flameshot's capture overlay keyboard focus, so after Super+Shift+S
+  or Ctrl+Super+Print the screen stayed frozen: Esc, Enter and Ctrl+C did nothing (found in the KiroTux dusk test
+  round, also with the older dusk, so not from the upstream update). Both keys now run `kiro-dusk-flameshot`, which
+  starts the capture and gives its overlay the focus.
+- **No dark line across the screen with a dock look.** The compositor now runs as `fastcompmgr -c -C` (no shadows
+  on docks), so Plank's tall window no longer draws a shadow band across the wallpaper and windows (same fix as
+  bspwm and qtile; seen on all four test systems).
+  The same changes are in the twin kiro-dusk-nemesis.
 
 ### Technical Details
 - dusk-src update: a three-way `git merge-file` of our copy onto upstream HEAD (base 4775b91), no conflicts. Kiro's
@@ -21,6 +29,13 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   AnyKey) and the "could not look up keycode" warning test. Compiled in a scratch copy: same 13 `-Woverflow` warnings
   from `config.def.h` as before the update; the Xvfb key test passes with the new binary. Upstream clone:
   `~/Projects/dusk`.
+- `usr/bin/kiro-dusk-flameshot` (in `/usr/bin` so a package update reaches every user; `screenshotcmd` in `dusk.cfg`
+  calls it): `flameshot gui &`, then up to 5 s waiting for a visible flameshot window wider than 400 px (the tray icon
+  is small; one overlay per screen is possible) and `xdotool windowfocus` on it, once more after 0.3 s if dusk moved
+  focus back. `windowactivate` does not work: dusk ignores `_NET_ACTIVE_WINDOW` for the overlay. Proven on picard
+  (kiro-dusk 26.12-07, focus first put on dusk's own window as after login): plain `flameshot gui` stuck 3/3, the
+  helper closed with Esc 3/3. Needs `xdotool` (new depends in both recipes).
+- `-C` checked live on the Q VM, the BIOS VM and picard: the band was gone after restarting fastcompmgr with it.
 - Same commands as chadwm's sxhkdrc, as named `commands` entries in `dusk.cfg` plus six `keybindings` lines.
   scrot's `-e` treats `$` as its own escape, so the shell substitution is written `$$(xdg-user-dir PICTURES)`;
   a single `$` gave "syntax error near unexpected token `('".
@@ -29,7 +44,7 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   the old keys.
 
 ### Files Modified
-- `dusk-src/dusk.c`, `dusk-src/lib/yajl_dumps.c`, `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`, `CHANGELOG.md`
+- `usr/bin/kiro-dusk-flameshot` (new), `etc/skel/.config/dusk/scripts/run.sh`, `dusk-src/dusk.c`, `dusk-src/lib/yajl_dumps.c`, `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`, `CHANGELOG.md`
 
 ## 2026.12.13
 

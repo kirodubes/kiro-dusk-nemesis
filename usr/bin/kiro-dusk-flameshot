@@ -1,0 +1,22 @@
+#!/bin/sh
+# kiro-dusk-flameshot — flameshot's capture overlay with keyboard focus on dusk.
+# dusk does not hand focus to flameshot's full-screen overlay, so Esc (and Enter, Ctrl+C) never reach it and the
+# screen stays frozen. Start the capture, wait for the overlay (a flameshot window wider than 400 px; the tray icon
+# is small, and with several screens there may be one overlay per screen) and focus it. Gives up after 5 seconds.
+flameshot gui "$@" &
+i=0
+while [ "$i" -lt 50 ]; do
+    for w in $(xdotool search --onlyvisible --class flameshot 2>/dev/null); do
+        width=$(xdotool getwindowgeometry --shell "$w" 2>/dev/null | sed -n 's/^WIDTH=//p')
+        if [ -n "$width" ] && [ "$width" -gt 400 ]; then
+            # windowfocus (XSetInputFocus), not windowactivate: dusk ignores _NET_ACTIVE_WINDOW for the overlay.
+            # Once more after a moment, in case dusk moves focus back when the overlay maps.
+            xdotool windowfocus "$w"
+            sleep 0.3
+            [ "$(xdotool getwindowfocus 2>/dev/null)" = "$w" ] || xdotool windowfocus "$w"
+            exit 0
+        fi
+    done
+    sleep 0.1
+    i=$((i + 1))
+done
