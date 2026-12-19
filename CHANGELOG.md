@@ -31,10 +31,13 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   `~/Projects/dusk`.
 - `usr/bin/kiro-dusk-flameshot` (in `/usr/bin` so a package update reaches every user; `screenshotcmd` in `dusk.cfg`
   calls it): `flameshot gui &`, then up to 5 s waiting for a visible flameshot window wider than 400 px (the tray icon
-  is small; one overlay per screen is possible) and `xdotool windowfocus` on it, once more after 0.3 s if dusk moved
-  focus back. `windowactivate` does not work: dusk ignores `_NET_ACTIVE_WINDOW` for the overlay. Proven on picard
-  (kiro-dusk 26.12-07, focus first put on dusk's own window as after login): plain `flameshot gui` stuck 3/3, the
-  helper closed with Esc 3/3. Needs `xdotool` (new depends in both recipes).
+  is small; one overlay per screen is possible; windows left from earlier captures are skipped) and
+  `xdotool windowfocus` on it, kept while the overlay is open (every 0.2 s, at most 10 minutes).
+  `windowactivate` does not work: dusk ignores `_NET_ACTIVE_WINDOW` for the overlay. A single focus was not enough:
+  on every second capture dusk takes focus back about 2 s in (the 26.12-08 package had that version; on picard
+  Ctrl+Super+Print after a Super+Shift+S stuck 3/3). With the kept focus: 12/12 captures closed with Esc on picard,
+  both keys alternating and repeated, focus first put on dusk's own window as after login; no helper left running.
+  Needs `xdotool` (new depends in both recipes).
 - `-C` checked live on the Q VM, the BIOS VM and picard: the band was gone after restarting fastcompmgr with it.
 - Same commands as chadwm's sxhkdrc, as named `commands` entries in `dusk.cfg` plus six `keybindings` lines.
   scrot's `-e` treats `$` as its own escape, so the shell substitution is written `$$(xdg-user-dir PICTURES)`;
