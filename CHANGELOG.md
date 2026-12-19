@@ -21,9 +21,18 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
 - **No dark line across the screen with a dock look.** The compositor now runs as `fastcompmgr -c -C` (no shadows
   on docks), so Plank's tall window no longer draws a shadow band across the wallpaper and windows (same fix as
   bspwm and qtile; seen on all four test systems).
+- **The bar comes back within 2 seconds after Super+Shift+R and at login.** dusk draws its bar only on a status update,
+  and `dusk-status.sh` sent one every 30 s, so after a restart the clock (on riker all three bars) stayed blank for up
+  to 30 s. It now updates every 2 s (found on all four test systems of the KiroTux dusk respin).
+- The live-installer comment in `run.sh` no longer names `calamares_polkit`: the installer's clean-up
+  (`sed "/Live ISO only/,/calamares_polkit/d"`) stopped at that comment line and left the live-only start line on
+  installed systems (harmless, it only runs on the live ISO).
   The same changes are in the twin kiro-dusk-nemesis.
 
 ### Technical Details
+- Status loop `sleep 30` → `sleep 2`: one `xsetroot` every 2 s. On picard (three Super+Shift+R restarts, the bar's
+  status corner sampled every 0.5 s) the clock was back within 0.5-2 s each time, before up to ~30 s. The installer's
+  sed run on a copy of the new `run.sh` removes the whole live block (0 lines left).
 - dusk-src update: a three-way `git merge-file` of our copy onto upstream HEAD (base 4775b91), no conflicts. Kiro's
   three patches stay: `USE_KEYCODES = 1` (AZERTY digits), skip keycode-0 keys in `grabkeys` (XGrabKey would read 0 as
   AnyKey) and the "could not look up keycode" warning test. Compiled in a scratch copy: same 13 `-Woverflow` warnings
@@ -47,7 +56,7 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   the old keys.
 
 ### Files Modified
-- `usr/bin/kiro-dusk-flameshot` (new), `etc/skel/.config/dusk/scripts/run.sh`, `dusk-src/dusk.c`, `dusk-src/lib/yajl_dumps.c`, `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`, `CHANGELOG.md`
+- `usr/bin/kiro-dusk-flameshot` (new), `etc/skel/.config/dusk/scripts/run.sh`, `etc/skel/.config/dusk/scripts/dusk-status.sh`, `dusk-src/dusk.c`, `dusk-src/lib/yajl_dumps.c`, `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`, `CHANGELOG.md`
 
 ## 2026.12.13
 

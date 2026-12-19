@@ -41,7 +41,7 @@ run /usr/lib/xfce4/notifyd/xfce4-notifyd              # Desktop notification dae
 run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1  # Polkit auth popups (sudo GUI)
 
 # Live ISO only: start the installer (the bootmnt folder exists only in the live session, so this does nothing once
-# installed). After the polkit agent, because calamares_polkit asks for the password through pkexec. The pgrep
+# installed). After the polkit agent, because the installer asks for the password through pkexec. The pgrep
 # guard keeps a reload of this script from opening a second installer.
 sh -c '[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum' &
 
