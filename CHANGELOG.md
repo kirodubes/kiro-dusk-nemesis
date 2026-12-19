@@ -28,6 +28,9 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   (`sed "/Live ISO only/,/calamares_polkit/d"`) stopped at that comment line and left the live-only start line on
   installed systems (harmless, it only runs on the live ISO).
   The same changes are in the twin kiro-dusk-nemesis.
+- **The keybindings sheet lists the three scratchpads** (Super + W, E and R, plus Super + Ctrl and Super + Ctrl + Shift to
+  make or unmake one), so they show in the Super + Ctrl + S list. Text only, no build of its own: it rides along with
+  the next kiro-dusk build.
 
 ### Technical Details
 - Status loop `sleep 30` → `sleep 2`: one `xsetroot` every 2 s. On picard (three Super+Shift+R restarts, the bar's

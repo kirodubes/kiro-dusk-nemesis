@@ -60,6 +60,9 @@
   super + a               mark all windows
   super + shift + a       unmark all windows
   super + v / shift + v   group / ungroup floating windows
+  super + w / e / r       show / hide scratchpad terminal w, e or r (floating, over any workspace)
+  super + ctrl + w / e / r     make the focused window scratchpad w, e or r
+  super + ctrl + shift + w / e / r   turn scratchpad w, e or r back into a normal window
   super + b               toggle the bar
 
 ── 3. Workspaces / Tags / Groups ─────────────────────────────────────────────
