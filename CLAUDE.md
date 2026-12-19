@@ -43,6 +43,15 @@ The **dusk** edition of the Kiro X11 tiling-WM line — the first edition minted
 - **`duskc` + `dbus`.** `HAVE_DBUS=1` is on by default, so `duskc` ships and `dbus` is a runtime dep.
 - **Session-exit wiring.** `Super+X` / `Ctrl+Alt+K` call `archlinux-logout`, which needs a `dusk` branch in its `_get_logout()` (see Kiro-HQ command Step 5b). That lives in `archlinux-logout`, not here.
 
+## Upstream dusk check (Erik, 2026-12-19)
+
+**Every time a dusk ISO is rebuilt** (KiroTux dusk, or any ISO carrying kiro-dusk), first `git -C ~/Projects/dusk pull`
+(upstream bakkeby/dusk) and compare it with `dusk-src/`: `git -C ~/Projects/dusk log --oneline <base>..HEAD` and
+`diff -r --exclude=.git ~/Projects/dusk dusk-src`. The base is the upstream commit named in the newest CHANGELOG entry
+that updated dusk-src (904830f on 2026-12-19). Upstream fixes go in with a three-way `git merge-file ours base upstream`
+per changed file, keeping Kiro's three patches (`USE_KEYCODES = 1` in config.mk, the keycode-0 skip in `grabkeys`, the
+keycode warning in lib/conf.c); compile-check in a scratch copy, both twins, then the package flows before the ISO.
+
 ## Build
 
 Recipe: `~/KIRO-PKG-BUILD-APPS/kiro-dusk/` (PKGBUILD `build()` runs `make` in `dusk-src/`, `package()` installs the binaries + skel). Flow: `flow-kiro-dusk` (source → chroot build → nemesis_repo). Do not build by hand — Erik runs the flow.
