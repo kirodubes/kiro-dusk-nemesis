@@ -120,6 +120,7 @@
 
 ── 8. System & Session ────────────────────────────────────────────────────────
   super + ctrl + s        show this keybindings cheatsheet (kiro-keybindings)
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   super + ctrl + l        lock the screen (betterlockscreen)
   ctrl + alt + r          lock the screen (archlinux-betterlockscreen)
   super + x               logout screen (archlinux-logout)
