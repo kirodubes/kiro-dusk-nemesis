@@ -14,6 +14,9 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   the other layout-axis rotations, adjacent workspace including empty ones, move a window to the adjacent workspace,
   move all windows from or swap with workspace 1..9, window opacity, Ctrl+Alt+Tab. Super+Tab is next and
   Super+Shift+Tab previous (the sheet had them the other way round).
+- **Super+Ctrl+L opens archlinux-betterlockscreen, as on ohmychadwm** (Erik: follow ohmychadwm). It ran
+  `betterlockscreen -l`; the unused `lockcmd` is gone. The sheet names both Super+Ctrl+L and Ctrl+Alt+R
+  archlinux-betterlockscreen.
 
 ### Technical Details
 - New commands `volup1cmd`, `voldown1cmd` (wpctl, like the 5% keys), `runcmd` (`rofi -show run`: kiro-dusk does not
