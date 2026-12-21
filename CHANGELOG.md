@@ -2,6 +2,28 @@
 
 All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`, newest first.
 
+## 2026.12.21
+
+### What Changed
+- **Eight keys from ohmychadwm's scheme:** Super+Ctrl+Space (Variety wallpaper selector), Super+Shift+D (run a
+  command, rofi), Alt+R (rofi-theme-selector), Super+P (compositor on / off), Ctrl+Alt+Return (terminal),
+  Ctrl+Alt+, (mintstick), Alt+Volume Up / Down (1% steps). All eight were free in dusk.cfg; Super+E/R/W stay
+  Dusk's scratchpads.
+- **The keybindings sheet lists every key** (Erik: "Dusk's keys sheet is thin. that worries me"): it promised
+  nothing that was not bound, but left out about 20 real ones: mark floating / hidden windows, focus hidden windows,
+  the other layout-axis rotations, adjacent workspace including empty ones, move a window to the adjacent workspace,
+  move all windows from or swap with workspace 1..9, window opacity, Ctrl+Alt+Tab. Super+Tab is next and
+  Super+Shift+Tab previous (the sheet had them the other way round).
+
+### Technical Details
+- New commands `volup1cmd`, `voldown1cmd` (wpctl, like the 5% keys), `runcmd` (`rofi -show run`: kiro-dusk does not
+  depend on dmenu, ohmychadwm's Super+Shift+D runs dmenu_run), `rofithemecmd`, `varietyselector`, `compositorcmd`
+  (`pkill -x fastcompmgr || exec fastcompmgr -c -C`, the flags run.sh starts it with). dusk.cfg parses with
+  libconfig's `config_read_file`. Each chord checked free across all list-form entries first.
+
+### Files Modified
+- `etc/skel/.config/dusk/dusk.cfg`, `etc/skel/.config/dusk/keybindings.txt`
+
 ## 2026.12.20
 
 ### What Changed

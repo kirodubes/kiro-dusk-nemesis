@@ -1,7 +1,7 @@
 ###############################################################################
 #  KEYBINDINGS — dusk
 #  Source: etc/skel/.config/dusk/dusk.cfg (runtime libconfig — keybindings list)
-#  Generated: 2026.07.17
+#  Generated: 2026.12.21
 #  Reference for the default bindings. Changed yours? Edit this file to match.
 #  Note: dusk uses WORKSPACES (not tags). Workspace digits super + 1..9 use the
 #  physical number row (AZERTY: same physical keys).
@@ -11,9 +11,11 @@
   super + Return          alacritty (terminal)
   super + t               alacritty (terminal)
   ctrl + alt + t          alacritty (terminal)
+  ctrl + alt + Return     alacritty (terminal)
   super + shift + Return  thunar (file manager)
   super + d               rofi drun (app launcher)
   super + F11 / F12       rofi drun (app launcher)
+  super + shift + d       rofi run (run a command)
   super + F1              vivaldi-stable (browser)
   super + F2              code (editor)
   super + F3              inkscape
@@ -38,9 +40,11 @@
   ctrl + alt + i          kiro-iso-builder
   ctrl + alt + p          pamac-manager
   ctrl + alt + m          mintstick (iso writer)
+  ctrl + alt + ,          mintstick (iso writer)
   ctrl + alt + u          pavucontrol
   super + shift + Escape  xkill
   alt + F2                xfce4-appfinder (collapsed)
+  alt + r                 rofi-theme-selector
   ctrl + shift + Escape   xfce4-taskmanager
 
 ── 2. Window Management ───────────────────────────────────────────────────────
@@ -53,17 +57,22 @@
   super + shift + f       toggle fake fullscreen
   super + n               move window to / from master (zoom)
   super + j / k           focus next / previous window in stack
+  super + alt + shift + j / k   focus next / previous hidden window
   super + Left/Right/Up/Down   focus window in that direction
   super + ctrl + Left/Right/Up/Down   swap places with window in that direction
   super + ctrl + j / k    move window down / up the stack
   super + m               mark / unmark window (for group actions)
   super + a               mark all windows
+  super + ctrl + a        mark all floating windows
+  super + alt + a         mark all hidden windows
   super + shift + a       unmark all windows
   super + v / shift + v   group / ungroup floating windows
   super + w / e / r       show / hide scratchpad terminal w, e or r (floating, over any workspace)
   super + ctrl + w / e / r     make the focused window scratchpad w, e or r
   super + ctrl + shift + w / e / r   turn scratchpad w, e or r back into a normal window
   super + b               toggle the bar
+  super + shift + = / -   increase / decrease window opacity
+  ctrl + alt + Tab        turn keys without a modifier off / on for the window
 
 ── 3. Workspaces / Tags / Groups ─────────────────────────────────────────────
   super + 1..9            view workspace 1..9
@@ -71,11 +80,15 @@
   super + ctrl + 1..9     send focused window to workspace 1..9 (keep it here too)
   super + alt + 1..9      enable workspace 1..9 alongside the current one
   super + ctrl + shift + 1..9   move all windows to workspace 1..9
+  super + ctrl + alt + 1..9     move all windows from workspace 1..9 to this one
+  super + ctrl + alt + shift + 1..9   swap this workspace's windows with workspace 1..9
   super + 0               view all occupied workspaces on this monitor
   super + ctrl + 0        view all workspaces on this monitor
   super + o               view the selected workspace
   super + comma / period  view previous / next occupied workspace
-  super + Tab             view previous / next occupied workspace
+  super + ctrl + comma / period   view previous / next workspace (empty ones too)
+  super + ctrl + alt + comma / period   move window to previous / next workspace
+  super + Tab / shift + Tab   view next / previous occupied workspace
   super + backslash       pin / unpin the current workspace
 
 ── 4. Layout & Tiling ─────────────────────────────────────────────────────────
@@ -86,6 +99,7 @@
   super + shift + h / l   shrink / grow the focused window (cfact)
   super + shift + o       reset window size factor
   super + bracketleft/right   rotate layout split / arrangement
+  super + alt / shift / ctrl + bracketleft/right   rotate the other layout axes (master, stack, …)
   super + ctrl + m        mirror layout (flip master and stack)
   super + ctrl + shift + m    flip layout horizontal / vertical
 
@@ -99,6 +113,8 @@
   XF86AudioLowerVolume    volume down 5%
   XF86AudioMute           mute / unmute speakers
   XF86AudioMicMute        mute / unmute microphone
+  alt + XF86AudioRaiseVolume   volume up 1%
+  alt + XF86AudioLowerVolume   volume down 1%
   (wpctl, PipeWire; also the volctl tray applet. Brightness keys are not bound)
 
 ── 6b. Wallpaper (Variety) ────────────────────────────────────────────────────
@@ -110,6 +126,7 @@
   alt + Left              variety: previous wallpaper
   alt + Up                variety: toggle pause
   alt + Down              variety: resume
+  super + ctrl + space    variety: wallpaper selector
 
 ── 7. Screenshots ─────────────────────────────────────────────────────────────
   super + shift + s       flameshot (region screenshot GUI)
@@ -127,5 +144,6 @@
   ctrl + alt + k          logout screen (archlinux-logout)
   ctrl + alt + l          logout settings (archlinux-logout --settings)
   super + shift + x       powermenu (kiro-powermenu)
+  super + p               compositor on / off (fastcompmgr)
   super + shift + r       restart dusk
   super + ctrl + alt + q  quit dusk (exit the session)
