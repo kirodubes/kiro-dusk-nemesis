@@ -21,6 +21,7 @@ struct SystrayWin {
 	Client *icons;
 	Bar *bar;
 	int h;
+	long iconfg; /* icon colour the tray announces now, -1 before the first time */
 };
 
 static SystrayWin *systray = NULL;
@@ -32,6 +33,7 @@ static int click_systray(Bar *bar, Arg *arg, BarArg *a);
 
 /* function declarations */
 static int initsystray(void);
+static void setsystraycolors(const XRenderColor *bg);
 static void addsystrayicon(XClientMessageEvent *cme);
 static void removesystrayicon(Client *i);
 static void resizerequest(XEvent *e);

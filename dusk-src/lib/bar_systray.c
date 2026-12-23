@@ -17,6 +17,22 @@ size_systray(Bar *bar, BarArg *a)
 	return w ? w - systrayspacing : 0;
 }
 
+/* GTK tray icons (pasystray) recolour -symbolic icons from this property and fall back to black without it,
+ * invisible on a dark bar: white there, dark on a light bar. They follow a change while they run.
+ * Order: fg, error, warning, success, each as 16-bit r,g,b. */
+void
+setsystraycolors(const XRenderColor *bg)
+{
+	long fg = (2126L * bg->red + 7152L * bg->green + 722L * bg->blue) / 10000 > 0x8ccc ? 0x2222 : 0xffff;
+	long colors[] = { fg, fg, fg, 0xeeee, 0x2929, 0x2929, 0xf5f5, 0x7979, 0x0000, 0x4d4d, 0xafaf, 0x3636 };
+
+	if (fg == systray->iconfg)
+		return;
+	systray->iconfg = fg;
+	XChangeProperty(dpy, systray->win, XInternAtom(dpy, "_NET_SYSTEM_TRAY_COLORS", False), XA_CARDINAL, 32,
+			PropModeReplace, (unsigned char *)colors, 12);
+}
+
 int
 draw_systray(Bar *bar, BarArg *a)
 {
@@ -36,6 +52,7 @@ draw_systray(Bar *bar, BarArg *a)
 
 	drw_setscheme(drw, scheme[a->scheme]);
 	drw_rect(drw, a->x, a->y, a->w, a->h, 1, 1);
+	setsystraycolors(&scheme[a->scheme][ColBg].color);
 	wa.background_pixel = enabled(SystrayNoAlpha) ? scheme[a->scheme][ColBg].pixel : 0;
 
 	if (!systray && !initsystray())
@@ -115,13 +132,8 @@ initsystray(void)
 	XChangeProperty(dpy, systray->win, netatom[NetSystemTrayOrientation], XA_CARDINAL, 32,
 			PropModeReplace, (unsigned char *)&systrayorientation, 1);
 
-	/* GTK tray icons (pasystray) recolour -symbolic icons from this property and fall back to black without it,
-	 * invisible on the dark bar. Order: fg, error, warning, success, each as 16-bit r,g,b. */
-	Atom traycolors = XInternAtom(dpy, "_NET_SYSTEM_TRAY_COLORS", False);
-	long traycolorvals[] = { 0xffff, 0xffff, 0xffff, 0xeeee, 0x2929, 0x2929,
-	                         0xf5f5, 0x7979, 0x0000, 0x4d4d, 0xafaf, 0x3636 };
-	XChangeProperty(dpy, systray->win, traycolors, XA_CARDINAL, 32,
-			PropModeReplace, (unsigned char *)traycolorvals, 12);
+	systray->iconfg = -1;
+	setsystraycolors(&scheme[SchemeNorm][ColBg].color);
 
 	if (!enabled(SystrayNoAlpha)) {
 		XChangeProperty(dpy, systray->win, netatom[NetSystemTrayVisual], XA_VISUALID, 32,

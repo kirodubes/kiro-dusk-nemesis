@@ -9,6 +9,8 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
   through snixembed, and snixembed crashed after some hours, which took the icon away until the next login.
   Scroll on the icon changes the volume, a right click opens the menu. An existing home folder keeps its old start
   lines: refresh the config with `skell` to get the new icon.
+- **The volume icon is readable on a light bar.** It was always white, so it nearly disappeared with a light theme. It is
+  dark on a light bar now and still white on a dark one.
 
 ### Technical Details
 - The start block waits up to 10 s until PipeWire's default sink is in the sink list. pasystray never repaints its
@@ -18,11 +20,14 @@ All notable changes to **kiro-dusk** are documented here. Dates are `YYYY.MM.DD`
 - The package now depends on `pasystray` and `libpulse` (`pactl`).
 - The tray announces white as its icon colour (`_NET_SYSTEM_TRAY_COLORS`), as ohmychadwm does: GTK draws symbolic
   icons black without it.
+- `_NET_SYSTEM_TRAY_COLORS` is dark (`#222222`) when the tray background's luminance is above 55 %, else white. `draw_systray()` announces the colour again when the background of the tray's scheme changes, so `SchemeWsSel` decides.
+  A pasystray that keeps running while the theme changes repaints at the next volume change.
 
 ### Files Modified
 - `etc/skel/.config/dusk/scripts/run.sh`
 - `etc/skel/.config/dusk/keybindings.txt`
 - `dusk-src/lib/bar_systray.c`
+- `dusk-src/lib/bar_systray.h`
 
 ## 2026.12.21
 
