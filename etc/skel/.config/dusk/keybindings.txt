@@ -115,7 +115,7 @@
   XF86AudioMicMute        mute / unmute microphone
   alt + XF86AudioRaiseVolume   volume up 1%
   alt + XF86AudioLowerVolume   volume down 1%
-  (wpctl, PipeWire; also the volctl tray applet. Brightness keys are not bound)
+  (wpctl, PipeWire; also the pasystray tray applet. Brightness keys are not bound)
 
 ── 6b. Wallpaper (Variety) ────────────────────────────────────────────────────
   alt + n                 variety: next wallpaper

@@ -115,6 +115,14 @@ initsystray(void)
 	XChangeProperty(dpy, systray->win, netatom[NetSystemTrayOrientation], XA_CARDINAL, 32,
 			PropModeReplace, (unsigned char *)&systrayorientation, 1);
 
+	/* GTK tray icons (pasystray) recolour -symbolic icons from this property and fall back to black without it,
+	 * invisible on the dark bar. Order: fg, error, warning, success, each as 16-bit r,g,b. */
+	Atom traycolors = XInternAtom(dpy, "_NET_SYSTEM_TRAY_COLORS", False);
+	long traycolorvals[] = { 0xffff, 0xffff, 0xffff, 0xeeee, 0x2929, 0x2929,
+	                         0xf5f5, 0x7979, 0x0000, 0x4d4d, 0xafaf, 0x3636 };
+	XChangeProperty(dpy, systray->win, traycolors, XA_CARDINAL, 32,
+			PropModeReplace, (unsigned char *)traycolorvals, 12);
+
 	if (!enabled(SystrayNoAlpha)) {
 		XChangeProperty(dpy, systray->win, netatom[NetSystemTrayVisual], XA_VISUALID, 32,
 				PropModeReplace, (unsigned char *)&visual->visualid, 1);
